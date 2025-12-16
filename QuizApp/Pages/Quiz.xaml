@@ -1,0 +1,125 @@
+﻿<Page x:Class="QuizApp.Pages.Quiz"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:QuizApp.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Quiz" Background="White">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок вопроса и таймер -->
+        <Border Grid.Row="0" 
+                Background="#FFF0F0F0" 
+                Padding="15"
+                BorderThickness="0,0,0,1"
+                BorderBrush="#FFE0E0E0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Номер вопроса -->
+                <TextBlock x:Name="QuestionNumberText" 
+                           Text="Задание 1 из 5" 
+                           FontSize="16"
+                           FontWeight="Bold"
+                           VerticalAlignment="Center"/>
+
+                <!-- Таймер -->
+                <StackPanel Grid.Column="1" 
+                            Orientation="Horizontal" 
+                            VerticalAlignment="Center">
+                    <TextBlock Text="⏱️" 
+                               FontSize="16"
+                               Margin="0,0,5,0"/>
+                    <TextBlock x:Name="TimerText"
+                               Text="00:00"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               Foreground="#FFEC7071"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Вопрос и варианты ответов -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="20">
+
+                <!-- Текст вопроса -->
+                <TextBlock x:Name="QuestionText" 
+                           Text="Текст вопроса будет здесь"
+                           FontSize="18"
+                           FontWeight="Bold"
+                           TextWrapping="Wrap"
+                           Margin="0,0,0,20"/>
+
+                <!-- Варианты ответов (простые RadioButton) -->
+                <StackPanel x:Name="AnswersPanel" Margin="0,0,0,20">
+                    <!-- Ответы будут добавляться динамически -->
+                </StackPanel>
+
+                <!-- Сообщение о правильности ответа -->
+                <Border x:Name="ResultMessage" 
+                        Background="#FFF0F0F0" 
+                        CornerRadius="8" 
+                        Margin="0,10,0,20"
+                        Padding="15"
+                        Visibility="Collapsed">
+                    <StackPanel>
+                        <TextBlock x:Name="ResultText" 
+                                   FontSize="16" 
+                                   FontWeight="Bold"
+                                   Margin="0,0,0,5"/>
+                        <TextBlock x:Name="ExplanationText" 
+                                   Foreground="#666666"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Кнопка "Далее" -->
+        <Border Grid.Row="2" 
+                Background="White" 
+                Padding="15"
+                BorderThickness="1,0,0,0"
+                BorderBrush="#FFE0E0E0">
+            <Grid>
+                <Button x:Name="NextButton"
+                        Content="Далее" 
+                        Width="120"
+                        Height="40"
+                        Background="#FFEC7071"
+                        Foreground="White"
+                        BorderThickness="0"
+                        FontWeight="Bold"
+                        HorizontalAlignment="Right"
+                        Click="NextButton_Click">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Cursor" Value="Hand"/>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#FFCD3234"/>
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="Background" Value="#FFCCCCCC"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>
