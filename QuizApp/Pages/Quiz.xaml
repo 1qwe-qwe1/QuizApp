@@ -15,110 +15,90 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- Заголовок вопроса и таймер -->
         <Border Grid.Row="0" 
-                Background="#FFF0F0F0" 
+                Background="{StaticResource LightGray}" 
                 Padding="15"
                 BorderThickness="0,0,0,1"
-                BorderBrush="#FFE0E0E0">
+                BorderBrush="{StaticResource BorderColor}">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
-                <!-- Номер вопроса -->
                 <TextBlock x:Name="QuestionNumberText" 
                            Text="Задание 1 из 5" 
                            FontSize="16"
                            FontWeight="Bold"
-                           VerticalAlignment="Center"/>
+                           VerticalAlignment="Center"
+                           FontFamily="{StaticResource AppFontFamily}"/>
 
-                <!-- Таймер -->
                 <StackPanel Grid.Column="1" 
                             Orientation="Horizontal" 
                             VerticalAlignment="Center">
-                    <TextBlock Text="⏱️" 
+                    <TextBlock  
                                FontSize="16"
                                Margin="0,0,5,0"/>
                     <TextBlock x:Name="TimerText"
                                Text="00:00"
                                FontSize="16"
                                FontWeight="Bold"
-                               Foreground="#FFEC7071"/>
+                               Foreground="{StaticResource PrimaryColor}"
+                               FontFamily="{StaticResource AppFontFamily}"/>
                 </StackPanel>
             </Grid>
         </Border>
 
-        <!-- Вопрос и варианты ответов -->
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
             <StackPanel Margin="20">
 
-                <!-- Текст вопроса -->
-                <TextBlock x:Name="QuestionText" 
-                           Text="Текст вопроса будет здесь"
-                           FontSize="18"
-                           FontWeight="Bold"
-                           TextWrapping="Wrap"
-                           Margin="0,0,0,20"/>
+                <Border Style="{StaticResource CardStyle}" Margin="0,0,0,20">
+                    <TextBlock x:Name="QuestionText" 
+                               Text="Текст вопроса"
+                               FontSize="18"
+                               FontWeight="Bold"
+                               TextWrapping="Wrap"
+                               FontFamily="{StaticResource AppFontFamily}"/>
+                </Border>
 
-                <!-- Варианты ответов (простые RadioButton) -->
                 <StackPanel x:Name="AnswersPanel" Margin="0,0,0,20">
-                    <!-- Ответы будут добавляться динамически -->
+                    
                 </StackPanel>
 
-                <!-- Сообщение о правильности ответа -->
+                
                 <Border x:Name="ResultMessage" 
-                        Background="#FFF0F0F0" 
-                        CornerRadius="8" 
+                        Style="{StaticResource InfoCardStyle}"
                         Margin="0,10,0,20"
-                        Padding="15"
                         Visibility="Collapsed">
                     <StackPanel>
                         <TextBlock x:Name="ResultText" 
                                    FontSize="16" 
                                    FontWeight="Bold"
-                                   Margin="0,0,0,5"/>
+                                   Margin="0,0,0,5"
+                                   FontFamily="{StaticResource AppFontFamily}"/>
                         <TextBlock x:Name="ExplanationText" 
                                    Foreground="#666666"
-                                   TextWrapping="Wrap"/>
+                                   TextWrapping="Wrap"
+                                   FontFamily="{StaticResource AppFontFamily}"/>
                     </StackPanel>
                 </Border>
 
             </StackPanel>
         </ScrollViewer>
 
-        <!-- Кнопка "Далее" -->
         <Border Grid.Row="2" 
                 Background="White" 
                 Padding="15"
                 BorderThickness="1,0,0,0"
-                BorderBrush="#FFE0E0E0">
+                BorderBrush="{StaticResource BorderColor}">
             <Grid>
                 <Button x:Name="NextButton"
                         Content="Далее" 
+                        Style="{StaticResource DefaultButtonStyle}"
                         Width="120"
                         Height="40"
-                        Background="#FFEC7071"
-                        Foreground="White"
-                        BorderThickness="0"
-                        FontWeight="Bold"
                         HorizontalAlignment="Right"
-                        Click="NextButton_Click">
-                    <Button.Style>
-                        <Style TargetType="Button">
-                            <Setter Property="Cursor" Value="Hand"/>
-                            <Style.Triggers>
-                                <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter Property="Background" Value="#FFCD3234"/>
-                                </Trigger>
-                                <Trigger Property="IsEnabled" Value="False">
-                                    <Setter Property="Background" Value="#FFCCCCCC"/>
-                                </Trigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Button.Style>
-                </Button>
+                        Click="NextButton_Click"/>
             </Grid>
         </Border>
     </Grid>

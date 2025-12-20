@@ -5,91 +5,55 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:QuizApp"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Прохождение викторин" Height="450" Width="800"
+        Icon="/Resources/iconQ512.ico">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="60"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- Шапка с динамическим содержимым -->
-        <Grid Grid.Row="0" Background="#FFEC7071">
+        <Grid Grid.Row="0" Background="{StaticResource PrimaryColor}">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
 
-            <!-- Левая часть: кнопка Назад -->
             <Button x:Name="btnBack" 
-                Grid.Column="0"
-                Content="← Назад" 
-                Visibility="Collapsed"
-                HorizontalAlignment="Left"
-                VerticalAlignment="Center"
-                Margin="10,0"
-                Width="80"
-                Height="35"
-                Background="Transparent"
-                BorderBrush="White"
-                BorderThickness="1"
-                Foreground="White" Click="btnBack_Click">
-                <Button.Style>
-                    <Style TargetType="Button">
-                        <Setter Property="Cursor" Value="Hand"/>
-                        <Style.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Background" Value="#FFFFFF20"/>
-                            </Trigger>
-                        </Style.Triggers>
-                    </Style>
-                </Button.Style>
-            </Button>
-
-            <!-- Центр: заголовок страницы -->
-            <TextBlock x:Name="txtTitle" 
-                   Grid.Column="1" 
-                   Text="ВИКТОРИНЫ" 
-                   VerticalAlignment="Center"
-                   HorizontalAlignment="Center"
-                   FontSize="22"
-                   FontWeight="Bold"
-                   Foreground="White"
-                   FontFamily="Segoe UI"/>
-
-            <!-- Правая часть: кнопки действий -->
-            <StackPanel Grid.Column="2" 
-                    Orientation="Horizontal" 
+                    Grid.Column="0"
+                    Content="Назад" 
+                    Style="{StaticResource CreateButtonStyle}"
+                    HorizontalAlignment="Left"
                     VerticalAlignment="Center"
-                    Margin="0,0,10,0">
-                <Button x:Name="btnCreateQuiz" 
-                    Content="Создать викторину" 
-                    Margin="5,0"
-                    Width="140"
+                    Margin="10,0"
+                    Width="120"
                     Height="35"
-                    Background="#FFDD2D41"
-                    BorderThickness="0"
-                    Foreground="White"
-                    FontWeight="SemiBold" Click="btnCreateQuiz_Click">
-                    
-                    <Button.Style>
-                        <Style TargetType="Button">
-                            <Setter Property="Cursor" Value="Hand"/>
-                            <Style.Triggers>
-                                <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter Property="Background" Value="#FF45A049"/>
-                                </Trigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Button.Style>
-                </Button>
+                    Click="btnBack_Click"/>
 
+            <TextBlock x:Name="txtTitle" 
+                       Grid.Column="1" 
+                       Text="ВИКТОРИНЫ" 
+                       Style="{StaticResource HeaderTextStyle}"
+                       VerticalAlignment="Center"
+                       HorizontalAlignment="Center"/>
+
+            <StackPanel Grid.Column="2" 
+                        Orientation="Horizontal" 
+                        VerticalAlignment="Center"
+                        Margin="0,0,10,0">
+                <Button x:Name="btnCreateQuiz" 
+                        Content="Создать викторину" 
+                        Style="{StaticResource CreateButtonStyle}"
+                        Margin="5,0"
+                        Width="140"
+                        Height="35"
+                        Click="btnCreateQuiz_Click"/>
             </StackPanel>
         </Grid>
 
-        <!-- Основное содержимое (страницы) -->
         <Frame x:Name="FrmMain" 
-           Grid.Row="1" 
-           NavigationUIVisibility="Hidden"/>
+               Grid.Row="1" 
+               NavigationUIVisibility="Hidden"/>
     </Grid>
 </Window>

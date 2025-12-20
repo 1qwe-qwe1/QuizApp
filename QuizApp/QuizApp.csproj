@@ -155,6 +155,8 @@
     <Compile Include="Pages\Quiz.xaml.cs">
       <DependentUpon>Quiz.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Pages\QuizCreationManager.cs" />
+    <Compile Include="Pages\QuizCreationRecord.cs" />
     <Compile Include="Pages\QuizResult.cs" />
     <Compile Include="Pages\QuizResultManager.cs" />
     <Compile Include="Properties\AssemblyInfo.cs">
@@ -201,6 +203,8 @@
       <DependentUpon>Model1.edmx</DependentUpon>
       <LastGenOutput>Model1.cs</LastGenOutput>
     </Content>
+    <Resource Include="Resources\iconQ512.ico" />
+    <Resource Include="Resources\iconQ32.ico" />
   </ItemGroup>
   <ItemGroup>
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />

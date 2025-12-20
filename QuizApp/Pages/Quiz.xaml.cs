@@ -32,11 +32,9 @@ namespace QuizApp.Pages
         private Answers _selectedAnswer = null;
         private bool _answerChecked = false;
 
-        // Таймер
         private DispatcherTimer _timer;
         private TimeSpan _timeElapsed;
 
-        // Для перемешивания ответов
         private Random _random = new Random();
 
         public Quiz(int quizId, string quizTitle)
@@ -75,7 +73,6 @@ namespace QuizApp.Pages
         {
             try
             {
-                // Загружаем вопросы с ответами для этой викторины
                 _questions = _context.Questions
                     .Where(q => q.QuizId == _quizId)
                     .Include(q => q.Answers)
@@ -104,20 +101,15 @@ namespace QuizApp.Pages
 
             var currentQuestion = _questions[_currentQuestionIndex];
 
-            // Устанавливаем текст вопроса
             QuestionText.Text = currentQuestion.QuestionText;
 
-            // Обновляем номер вопроса
             QuestionNumberText.Text = $"Задание {_currentQuestionIndex + 1} из {_questions.Count}";
 
-            // Очищаем предыдущие ответы
             AnswersPanel.Children.Clear();
 
-            // Получаем и перемешиваем ответы
             var answers = currentQuestion.Answers.ToList();
             answers = ShuffleAnswers(answers);
 
-            // Создаем RadioButton для каждого ответа
             foreach (var answer in answers)
             {
                 var radioButton = new RadioButton
@@ -135,7 +127,6 @@ namespace QuizApp.Pages
                 AnswersPanel.Children.Add(radioButton);
             }
 
-            // Сбрасываем состояние
             _selectedAnswer = null;
             _answerChecked = false;
             ResultMessage.Visibility = Visibility.Collapsed;
@@ -165,22 +156,20 @@ namespace QuizApp.Pages
         {
             _answerChecked = true;
 
-            // Показываем результат
             ResultMessage.Visibility = Visibility.Visible;
 
             if (selectedAnswer.IsCorrect == true)
             {
                 _score++;
-                ResultText.Text = "Правильно! ✓";
+                ResultText.Text = "Правильно!";
                 ResultText.Foreground = System.Windows.Media.Brushes.Green;
                 ExplanationText.Text = "Вы выбрали правильный ответ.";
             }
             else
             {
-                ResultText.Text = "Неправильно ✗";
+                ResultText.Text = "Неправильно!";
                 ResultText.Foreground = System.Windows.Media.Brushes.Red;
 
-                // Находим правильный ответ
                 var currentQuestion = _questions[_currentQuestionIndex];
                 var correctAnswer = currentQuestion.Answers.FirstOrDefault(a => a.IsCorrect == true);
 
@@ -191,7 +180,6 @@ namespace QuizApp.Pages
 
             NextButton.IsEnabled = true;
 
-            // Блокируем RadioButton после выбора
             foreach (RadioButton rb in AnswersPanel.Children)
             {
                 rb.IsEnabled = false;
@@ -200,7 +188,6 @@ namespace QuizApp.Pages
 
         private void NextButton_Click(object sender, RoutedEventArgs e)
         {
-            // Если ответ еще не выбран
             if (_selectedAnswer == null && !_answerChecked)
             {
                 MessageBox.Show("Пожалуйста, выберите ответ", "Внимание",
@@ -208,7 +195,6 @@ namespace QuizApp.Pages
                 return;
             }
 
-            // Переходим к следующему вопросу или завершаем
             _currentQuestionIndex++;
 
             if (_currentQuestionIndex < _questions.Count)
@@ -217,7 +203,6 @@ namespace QuizApp.Pages
             }
             else
             {
-                // Викторина завершена
                 _timer.Stop();
                 ShowResults();
             }
@@ -225,10 +210,8 @@ namespace QuizApp.Pages
 
         private void ShowResults()
         {
-            // Сохраняем результаты
             SaveResults();
 
-            // Показываем окно результатов
             var percentage = _questions.Count > 0 ? (_score * 100.0 / _questions.Count) : 0;
 
             MessageBox.Show(
@@ -240,7 +223,6 @@ namespace QuizApp.Pages
                 MessageBoxButton.OK,
                 MessageBoxImage.Information);
 
-            // Возвращаемся к списку викторин
             NavigationService.Navigate(new ListOfQuizzes());
         }
 
@@ -248,8 +230,7 @@ namespace QuizApp.Pages
         {
             try
             {
-                // Сохраняем в JSON
-                var result = new QuizResult
+                var result = new QuizResultRecord
                 {
                     QuizId = _quizId,
                     QuizTitle = _quizTitle,

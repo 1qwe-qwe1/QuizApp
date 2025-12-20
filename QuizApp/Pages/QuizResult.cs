@@ -1,8 +1,9 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace QuizApp.Pages
 {
-    internal class QuizResult
+    public class QuizResultRecord
     {
         public int ResultId { get; set; }
         public int QuizId { get; set; }
@@ -13,4 +14,5 @@ namespace QuizApp.Pages
         public DateTime CompletionDate { get; set; }
         public double Percentage => TotalQuestions > 0 ? (Score * 100.0 / TotalQuestions) : 0;
     }
+
 }

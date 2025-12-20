@@ -48,7 +48,7 @@ namespace QuizApp.Pages
                 Answer2 = "",
                 Answer3 = "",
                 Answer4 = "",
-                IsCorrectAnswer1 = true, // Первый ответ правильный по умолчанию
+                IsCorrectAnswer1 = true,
                 IsCorrectAnswer2 = false,
                 IsCorrectAnswer3 = false,
                 IsCorrectAnswer4 = false
@@ -57,13 +57,11 @@ namespace QuizApp.Pages
             _questions.Add(newQuestion);
             UpdateNoQuestionsMessage();
 
-            // Прокручиваем к новому вопросу
             QuestionsScrollToEnd();
         }
 
         private void QuestionsScrollToEnd()
         {
-            // Прокручиваем ScrollViewer к концу, чтобы новый вопрос был виден
             var scrollViewer = FindVisualChild<ScrollViewer>(this);
             if (scrollViewer != null)
             {
@@ -96,7 +94,6 @@ namespace QuizApp.Pages
                 {
                     _questions.Remove(questionToRemove);
 
-                    // Обновляем номера вопросов
                     int counter = 1;
                     foreach (var question in _questions)
                     {
@@ -111,7 +108,6 @@ namespace QuizApp.Pages
 
         private void btnSaveQuiz_Click(object sender, RoutedEventArgs e)
         {
-            // Проверка данных
             if (string.IsNullOrWhiteSpace(txtQuizTitle.Text))
             {
                 MessageBox.Show("Введите название викторины.", "Ошибка",
@@ -127,7 +123,6 @@ namespace QuizApp.Pages
                 return;
             }
 
-            // Проверка каждого вопроса
             for (int i = 0; i < _questions.Count; i++)
             {
                 var question = _questions[i];
@@ -139,7 +134,6 @@ namespace QuizApp.Pages
                     return;
                 }
 
-                // Проверка хотя бы одного правильного ответа
                 if (!question.IsCorrectAnswer1 && !question.IsCorrectAnswer2 &&
                     !question.IsCorrectAnswer3 && !question.IsCorrectAnswer4)
                 {
@@ -148,7 +142,6 @@ namespace QuizApp.Pages
                     return;
                 }
 
-                // Проверка заполненности ответов
                 if (string.IsNullOrWhiteSpace(question.Answer1) ||
                     string.IsNullOrWhiteSpace(question.Answer2) ||
                     string.IsNullOrWhiteSpace(question.Answer3) ||
@@ -162,13 +155,11 @@ namespace QuizApp.Pages
 
             try
             {
-                // Сохраняем в базу данных
                 SaveQuizToDatabase();
 
                 MessageBox.Show("Викторина успешно сохранена!", "Успех",
                     MessageBoxButton.OK, MessageBoxImage.Information);
 
-                // Возвращаемся на главную
                 NavigationService.Navigate(new ListOfQuizzes());
             }
             catch (Exception ex)
@@ -180,7 +171,6 @@ namespace QuizApp.Pages
 
         private void SaveQuizToDatabase()
         {
-            // Создаем новую викторину
             var newQuiz = new Quizzes
             {
                 Title = txtQuizTitle.Text.Trim(),
@@ -190,9 +180,16 @@ namespace QuizApp.Pages
             };
 
             _context.Quizzes.Add(newQuiz);
-            _context.SaveChanges(); // Сохраняем, чтобы получить QuizId
+            _context.SaveChanges();
 
-            // Добавляем вопросы
+            QuizCreationManager.AddRecord(
+             quizId: newQuiz.QuizId,
+             title: newQuiz.Title,
+             description: newQuiz.Description ?? "",
+             createdDate: newQuiz.CreatedDate ?? DateTime.Now,
+             questionCount: _questions.Count
+             );
+
             foreach (var questionVM in _questions)
             {
                 var newQuestion = new Questions
@@ -202,9 +199,8 @@ namespace QuizApp.Pages
                 };
 
                 _context.Questions.Add(newQuestion);
-                _context.SaveChanges(); // Сохраняем, чтобы получить QuestionId
+                _context.SaveChanges(); 
 
-                // Добавляем ответы
                 AddAnswer(newQuestion.QuestionId, questionVM.Answer1.Trim(), questionVM.IsCorrectAnswer1);
                 AddAnswer(newQuestion.QuestionId, questionVM.Answer2.Trim(), questionVM.IsCorrectAnswer2);
                 AddAnswer(newQuestion.QuestionId, questionVM.Answer3.Trim(), questionVM.IsCorrectAnswer3);
@@ -228,7 +224,6 @@ namespace QuizApp.Pages
 
         private void btnCancel_Click(object sender, RoutedEventArgs e)
         {
-            // Подтверждение отмены
             var result = MessageBox.Show("Вы уверены, что хотите отменить создание викторины? Все данные будут потеряны.",
                 "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question);
 
